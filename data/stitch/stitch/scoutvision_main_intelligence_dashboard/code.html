@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ScoutVision | Tactical Intelligence Agency</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#3a494a",
+              "on-secondary-container": "#0f6d00",
+              "on-surface": "#e2e2e8",
+              "secondary-fixed-dim": "#2ae500",
+              "tertiary": "#f8f9ff",
+              "inverse-primary": "#00696e",
+              "on-tertiary": "#2c3138",
+              "secondary": "#d7ffc5",
+              "surface": "#111318",
+              "outline": "#849495",
+              "primary-fixed-dim": "#00dce5",
+              "on-tertiary-fixed-variant": "#42474f",
+              "surface-variant": "#333539",
+              "error": "#ffb4ab",
+              "secondary-fixed": "#79ff5b",
+              "tertiary-container": "#d9dde7",
+              "surface-container-high": "#282a2e",
+              "on-tertiary-fixed": "#171c23",
+              "on-error": "#690005",
+              "primary-container": "#00f5ff",
+              "background": "#111318",
+              "inverse-surface": "#e2e2e8",
+              "primary": "#e9feff",
+              "on-background": "#e2e2e8",
+              "error-container": "#93000a",
+              "on-secondary": "#053900",
+              "on-primary-fixed-variant": "#004f53",
+              "surface-tint": "#00dce5",
+              "on-error-container": "#ffdad6",
+              "primary-fixed": "#63f7ff",
+              "on-secondary-fixed-variant": "#095300",
+              "inverse-on-surface": "#2f3035",
+              "on-tertiary-container": "#5c616a",
+              "tertiary-fixed-dim": "#c2c7d0",
+              "tertiary-fixed": "#dee2ec",
+              "on-primary-container": "#006c71",
+              "secondary-container": "#2ff801",
+              "surface-container-lowest": "#0c0e12",
+              "on-primary-fixed": "#002021",
+              "on-surface-variant": "#b9caca",
+              "surface-container": "#1e2024",
+              "on-primary": "#003739",
+              "surface-container-low": "#1a1c20",
+              "surface-dim": "#111318",
+              "on-secondary-fixed": "#022100",
+              "surface-container-highest": "#333539",
+              "surface-bright": "#37393e"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .radar-hex {
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #111318;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #333539;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar Implementation -->
+<aside class="hidden md:flex flex-col h-screen w-64 left-0 top-0 fixed bg-[#1a1c20] dark:bg-[#1a1c20] py-8 z-50">
+<div class="px-6 mb-12">
+<h1 class="text-[#00F5FF] font-black tracking-widest font-headline text-xl">ScoutVision</h1>
+<p class="font-['Space_Grotesk'] uppercase text-[10px] font-bold text-on-surface-variant mt-1 tracking-wider">Tactical Intel v2.4</p>
+</div>
+<nav class="flex-1 flex flex-col gap-2 px-2">
+<!-- Active Tab -->
+<a class="flex items-center gap-3 bg-[#282a2e] text-[#00F5FF] px-4 py-3 rounded-sm border-r-2 border-[#00F5FF] font-['Space_Grotesk'] uppercase text-xs font-bold transition-all translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-[#b9caca] px-4 py-3 opacity-70 font-['Space_Grotesk'] uppercase text-xs font-bold hover:bg-[#333539] hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span>Scouting Search</span>
+</a>
+<a class="flex items-center gap-3 text-[#b9caca] px-4 py-3 opacity-70 font-['Space_Grotesk'] uppercase text-xs font-bold hover:bg-[#333539] hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span>Moneyball Engine</span>
+</a>
+<a class="flex items-center gap-3 text-[#b9caca] px-4 py-3 opacity-70 font-['Space_Grotesk'] uppercase text-xs font-bold hover:bg-[#333539] hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span>Market Value Predictor</span>
+</a>
+<a class="flex items-center gap-3 text-[#b9caca] px-4 py-3 opacity-70 font-['Space_Grotesk'] uppercase text-xs font-bold hover:bg-[#333539] hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span>Scout Portfolio</span>
+</a>
+</nav>
+<div class="px-2 mt-auto flex flex-col gap-2">
+<a class="flex items-center gap-3 text-[#b9caca] px-4 py-3 opacity-70 font-['Space_Grotesk'] uppercase text-xs font-bold hover:bg-[#333539] hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 text-[#b9caca] px-4 py-3 opacity-70 font-['Space_Grotesk'] uppercase text-xs font-bold hover:bg-[#333539] hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 min-h-screen">
+<!-- TopAppBar Implementation -->
+<header class="flex justify-between items-center w-full px-8 h-16 bg-[#111318] dark:bg-[#111318] sticky top-0 z-40">
+<div class="flex items-center gap-6">
+<div class="md:hidden text-[#00F5FF] font-bold uppercase tracking-tighter text-xl font-headline">SV</div>
+<div class="hidden lg:flex items-center bg-surface-container-lowest px-4 py-1.5 rounded-sm border-b border-outline-variant/30 w-96">
+<span class="material-symbols-outlined text-on-surface-variant mr-2 text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-[10px] font-headline tracking-widest text-on-surface-variant w-full placeholder:text-outline/50" placeholder="OMNISEARCH: PLAYER, CLUB, OR INTEL ID" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<button class="text-[#b9caca] hover:text-[#00F5FF] transition-colors"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="text-[#b9caca] hover:text-[#00F5FF] transition-colors"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-outline-variant/30">
+<div class="text-right">
+<p class="text-[10px] font-headline font-bold text-[#00F5FF] tracking-tighter">CHIEF SCOUT</p>
+<p class="text-[9px] font-body text-on-surface-variant">ID: SV-9942</p>
+</div>
+<img alt="Scout Profile Avatar" class="w-8 h-8 rounded-sm grayscale" data-alt="Close up portrait of a professional man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu3d__a5kVsoh3iXusHk9HIfkPu0OLhLz4nicWFg6-HgnoUujNBkXj1n5dyLNKVo0uSDod0bgJYclSIjrAsbyWMJqa9vylIBYtsqwNrpkspVAEAJlkVzvW-ExXn9YwPLr8GtQbEfkRlunnhEQfTfsLLShRmI9auG7zju5tglG2o-YeUWwkeOO6i6XU1Gj7YfWpkGKyuI3gRuOdeFwbZL0-DrRJoSneFFNTWhKh9v-1xZbPtHy-SIc2o4y6TtScZRK-qySwHxfGYi1i"/>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-12">
+<!-- Hero: Omnisearch & Stats Overview -->
+<section class="relative">
+<div class="flex flex-col md:flex-row justify-between items-end gap-8 mb-8">
+<div>
+<h2 class="text-4xl font-headline font-black tracking-tighter uppercase mb-2">Market Intel <span class="text-primary-container">Terminal</span></h2>
+<p class="text-on-surface-variant font-body max-w-xl">Deep-learning neural analysis of 45,000+ active profiles. Predictive valuation based on tactical fit and performance trajectory.</p>
+</div>
+<div class="flex gap-12 text-right">
+<div>
+<p class="text-[10px] font-headline text-on-surface-variant uppercase tracking-widest">Active Queries</p>
+<p class="text-2xl font-headline font-bold">1,204</p>
+</div>
+<div>
+<p class="text-[10px] font-headline text-on-surface-variant uppercase tracking-widest">Engine Load</p>
+<p class="text-2xl font-headline font-bold text-secondary-fixed">OPTIMAL</p>
+</div>
+</div>
+</div>
+<!-- Futuristic Search Bar -->
+<div class="relative group">
+<div class="absolute -inset-0.5 bg-gradient-to-r from-primary-container to-secondary-container opacity-20 blur group-hover:opacity-40 transition duration-500"></div>
+<div class="relative flex items-center bg-surface-container-low p-1">
+<div class="flex-1 flex items-center px-6">
+<span class="material-symbols-outlined text-primary-container mr-4" data-icon="terminal">terminal</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-lg font-headline font-medium tracking-tight placeholder:text-outline/30 text-primary-fixed" placeholder="EXECUTE GLOBAL INTEL SEARCH..." type="text"/>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed font-headline font-bold px-10 py-4 uppercase tracking-tighter hover:shadow-[0_0_20px_rgba(0,245,255,0.3)] transition-all">
+                            Analyze
+                        </button>
+</div>
+</div>
+</section>
+<!-- Top 3 Hidden Gems (Bento Grid Style) -->
+<section>
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline font-bold text-sm tracking-widest uppercase flex items-center gap-2">
+<span class="w-1 h-4 bg-primary-container"></span>
+                        Top 3 Hidden Gems <span class="text-on-surface-variant font-normal opacity-50 ml-2">/ High Value Gap</span>
+</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Player Card 1 -->
+<div class="bg-surface-container-low p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4">
+<span class="text-[10px] font-headline font-bold text-secondary-fixed bg-secondary-container/10 px-2 py-1">+52% VALUE GAP</span>
+</div>
+<div class="flex gap-6 mb-6">
+<img alt="Player 1" class="w-20 h-28 object-cover grayscale group-hover:grayscale-0 transition-all duration-500 rounded-sm" data-alt="Athletic young football player in training gear" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrBdWFKEY6RwwEoQlWXvv7WZ-Ct4G0WlRonMCS1STPOq981TVuCa7Bsg8zvDiSmEuM8z4k5f5uICxA0bJD_N2AUZUQRHpUKvMYUHgnUI32faup6auu97libyrvw6K15rQJRivuzRK-DyTmvcT4iLk6e3xO1sqHDkyg2YLEguwXERNY3DNIig5gBChqngqSgcgJuBYYnOPm90CQ29WtdFLuPrTGVPKbr0oTr4sXj_ktPgJqURua-DgglT60cuzV92ybyH0lrRwoj7cd"/>
+<div class="flex flex-col justify-end">
+<h4 class="text-2xl font-headline font-black leading-none uppercase mb-1">Thiago <br/>Almeida</h4>
+<p class="text-xs text-on-surface-variant font-headline uppercase font-bold tracking-widest">FC Porto / CM</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between text-[10px] font-headline uppercase tracking-widest text-on-surface-variant">
+<span>Lethality Score</span>
+<span class="text-primary-container">88.4</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1">
+<div class="bg-primary-container h-full" style="width: 88.4%"></div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-6">
+<div class="bg-surface-container-high p-3">
+<p class="text-[9px] font-headline text-outline uppercase mb-1">Market Value</p>
+<p class="text-sm font-headline font-bold">€12.4M</p>
+</div>
+<div class="bg-surface-container-high p-3">
+<p class="text-[9px] font-headline text-outline uppercase mb-1">AI Prediction</p>
+<p class="text-sm font-headline font-bold text-secondary-fixed">€18.9M</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Player Card 2 -->
+<div class="bg-surface-container-low p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4">
+<span class="text-[10px] font-headline font-bold text-secondary-fixed bg-secondary-container/10 px-2 py-1">+48% VALUE GAP</span>
+</div>
+<div class="flex gap-6 mb-6">
+<img alt="Player 2" class="w-20 h-28 object-cover grayscale group-hover:grayscale-0 transition-all duration-500 rounded-sm" data-alt="Soccer player focused during a match" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB70RUxvlkhdoQT4WYh9vGvGuVInJMe991CHTufWoSZjdo2JH1Hh5Y3z4pWYeDLJbtSITVaPHcbtLsOfOAv2rHqcYeZ2RcHhbIrpJ8M8Y1IaU_fPUP8RsQXwYfeBiPejWfm58GQY0vqtO5lAvEttKKlBEymPmS9LPXxAqRUMRzZ0qnbkDF4znDOubfbJPj7Wl_wZp-_xZXll-LXS_qlfC_UnFaF1tbh4oSXYi6r5W-Ch2FKl1iQcEd-ATJIpOXoU53n875Xu762LKY3"/>
+<div class="flex flex-col justify-end">
+<h4 class="text-2xl font-headline font-black leading-none uppercase mb-1">Marcus <br/>Vance</h4>
+<p class="text-xs text-on-surface-variant font-headline uppercase font-bold tracking-widest">Luton Town / CB</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between text-[10px] font-headline uppercase tracking-widest text-on-surface-variant">
+<span>Defensive IQ</span>
+<span class="text-primary-container">91.2</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1">
+<div class="bg-primary-container h-full" style="width: 91.2%"></div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-6">
+<div class="bg-surface-container-high p-3">
+<p class="text-[9px] font-headline text-outline uppercase mb-1">Market Value</p>
+<p class="text-sm font-headline font-bold">€8.1M</p>
+</div>
+<div class="bg-surface-container-high p-3">
+<p class="text-[9px] font-headline text-outline uppercase mb-1">AI Prediction</p>
+<p class="text-sm font-headline font-bold text-secondary-fixed">€12.0M</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Player Card 3 -->
+<div class="bg-surface-container-low p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4">
+<span class="text-[10px] font-headline font-bold text-secondary-fixed bg-secondary-container/10 px-2 py-1">+41% VALUE GAP</span>
+</div>
+<div class="flex gap-6 mb-6">
+<img alt="Player 3" class="w-20 h-28 object-cover grayscale group-hover:grayscale-0 transition-all duration-500 rounded-sm" data-alt="Midfielder controlling the ball on green pitch" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcv4gHZVRJrcrkCRLhZmZhlWSTWqV45EP_DQXNeLuL3tWPmjMEDosy3P28PAlK49do2D2tg2GXpOuSfsG_7pJHrWfvKhuSXblUZf1FbSaPu_Q1squ7obRJ4-aToCr9ORa9gotVniDUAw28tdJbKObaZjV5EB_9F8eUljc6L9ewmJ6tsNdQQmNVkns0JsHmBVLacp-7AhBdUI4z50JdVUEdFIEYy_8hsipA_YqosppW0rUQpJHQ8ViAAwAjLZaynKLls0GZnuVBTuzU"/>
+<div class="flex flex-col justify-end">
+<h4 class="text-2xl font-headline font-black leading-none uppercase mb-1">Kenji <br/>Sato</h4>
+<p class="text-xs text-on-surface-variant font-headline uppercase font-bold tracking-widest">Vissel Kobe / RW</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between text-[10px] font-headline uppercase tracking-widest text-on-surface-variant">
+<span>Pace Rating</span>
+<span class="text-primary-container">94.8</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1">
+<div class="bg-primary-container h-full" style="width: 94.8%"></div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-6">
+<div class="bg-surface-container-high p-3">
+<p class="text-[9px] font-headline text-outline uppercase mb-1">Market Value</p>
+<p class="text-sm font-headline font-bold">€5.5M</p>
+</div>
+<div class="bg-surface-container-high p-3">
+<p class="text-[9px] font-headline text-outline uppercase mb-1">AI Prediction</p>
+<p class="text-sm font-headline font-bold text-secondary-fixed">€7.8M</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Analysis: Market Discrepancies & Rising Stars -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Table: Market Discrepancies -->
+<div class="lg:col-span-8">
+<div class="bg-surface-container-low overflow-hidden">
+<div class="px-8 py-6 bg-surface-container-high flex justify-between items-center">
+<h3 class="font-headline font-bold text-sm tracking-widest uppercase">Top Market Discrepancies</h3>
+<button class="text-[10px] font-headline font-bold text-primary-container uppercase tracking-tighter hover:underline">Download Report</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/20">
+<th class="px-8 py-4 text-[10px] font-headline text-outline uppercase tracking-widest">Player Identity</th>
+<th class="px-8 py-4 text-[10px] font-headline text-outline uppercase tracking-widest">Current Value</th>
+<th class="px-8 py-4 text-[10px] font-headline text-outline uppercase tracking-widest">AI Projected</th>
+<th class="px-8 py-4 text-[10px] font-headline text-outline uppercase tracking-widest">Growth Δ</th>
+<th class="px-8 py-4 text-[10px] font-headline text-outline uppercase tracking-widest">Conf. %</th>
+</tr>
+</thead>
+<tbody class="font-body text-sm divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-8 py-5">
+<div class="flex flex-col">
+<span class="font-bold">Rafael Leão</span>
+<span class="text-[10px] text-on-surface-variant font-mono">ID: PT-LE-17</span>
+</div>
+</td>
+<td class="px-8 py-5 text-on-surface-variant">€90.0M</td>
+<td class="px-8 py-5 font-headline font-bold text-secondary-fixed">€125.4M</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-1 text-secondary-fixed">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span class="text-xs font-bold">+39.3%</span>
+</div>
+</td>
+<td class="px-8 py-5 font-mono text-xs opacity-60">94.2%</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-8 py-5">
+<div class="flex flex-col">
+<span class="font-bold">Evan Ferguson</span>
+<span class="text-[10px] text-on-surface-variant font-mono">ID: IE-FE-28</span>
+</div>
+</td>
+<td class="px-8 py-5 text-on-surface-variant">€65.0M</td>
+<td class="px-8 py-5 font-headline font-bold text-secondary-fixed">€88.2M</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-1 text-secondary-fixed">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span class="text-xs font-bold">+35.7%</span>
+</div>
+</td>
+<td class="px-8 py-5 font-mono text-xs opacity-60">88.5%</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-8 py-5">
+<div class="flex flex-col">
+<span class="font-bold">Ousmane Diomande</span>
+<span class="text-[10px] text-on-surface-variant font-mono">ID: CI-DI-02</span>
+</div>
+</td>
+<td class="px-8 py-5 text-on-surface-variant">€40.0M</td>
+<td class="px-8 py-5 font-headline font-bold text-secondary-fixed">€62.0M</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-1 text-secondary-fixed">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span class="text-xs font-bold">+55.0%</span>
+</div>
+</td>
+<td class="px-8 py-5 font-mono text-xs opacity-60">91.1%</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-8 py-5">
+<div class="flex flex-col">
+<span class="font-bold">Savinho</span>
+<span class="text-[10px] text-on-surface-variant font-mono">ID: BR-SA-11</span>
+</div>
+</td>
+<td class="px-8 py-5 text-on-surface-variant">€30.0M</td>
+<td class="px-8 py-5 font-headline font-bold text-secondary-fixed">€48.5M</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-1 text-secondary-fixed">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span class="text-xs font-bold">+61.6%</span>
+</div>
+</td>
+<td class="px-8 py-5 font-mono text-xs opacity-60">86.3%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Sidebar: Rising Stars -->
+<div class="lg:col-span-4 space-y-8">
+<div class="bg-surface-container-low p-6">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline font-bold text-sm tracking-widest uppercase">Rising Stars</h3>
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="space-y-6">
+<!-- Rising Star 1 -->
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 bg-surface-container-high flex items-center justify-center rounded-sm overflow-hidden">
+<img alt="Rising Star" class="grayscale group-hover:grayscale-0 transition-all" data-alt="Close up of football player face" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgnUNN4MW1PJ3IdDAXXMkAu-4WmsEbJFyKDW74dRZXnrD8UwcGTd3Bth5BzJY2__DDW-CQfB9tLAfUkjRtYb9Olv0KDKLyemtSSs1XfN97DFlCK4EvTSWOB0xqWjuJubZZooklQE594QeR1f27gNNxdOV1NQRrEbkmsCCXRpkegdHkf-G7xg_DevdvQoJcklkUsOIUXmdb9QXfT_McOqvHA1sOL7fWIi_JZlD1gUuEjEoKCVGh4ETOfO4MdZDp3f3WoPaV5AfEKtTO"/>
+</div>
+<div class="flex-1">
+<p class="font-headline font-bold text-xs uppercase group-hover:text-primary-container transition-colors">Lamine Yamal</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-headline">FC Barcelona / RW</p>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-secondary-fixed">+8.4 pts</p>
+<p class="text-[9px] text-on-surface-variant uppercase">Weekly Shift</p>
+</div>
+</div>
+<!-- Rising Star 2 -->
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 bg-surface-container-high flex items-center justify-center rounded-sm overflow-hidden">
+<img alt="Rising Star" class="grayscale group-hover:grayscale-0 transition-all" data-alt="Portrait of young athlete" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzvUQgE4nqaZZFKV181ZWoW76_vRuCYA7VpFbgzhk7hxG42ccji9SoEY3hXUAM8pu4h9F7YllK4kBUZm3zZdKSmV7z_HwCDiY5O5kPQR1N2ufGDrxsZJyYD3r05gxOpKG-yfIo_grMNARNnUVsyZ6GPjuIvSrxPaC3ED0jGR_wPItU4HrzTInza_XKqwklCg7tDdwfmzoOEhymEfq1WZxffncpejaEdoyJo0rtxHd03q4R4LDyOMyLig33s2HwzMySDjeRUgYZ6iTV"/>
+</div>
+<div class="flex-1">
+<p class="font-headline font-bold text-xs uppercase group-hover:text-primary-container transition-colors">Warren Zaïre-Emery</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-headline">PSG / CM</p>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-secondary-fixed">+6.2 pts</p>
+<p class="text-[9px] text-on-surface-variant uppercase">Weekly Shift</p>
+</div>
+</div>
+<!-- Rising Star 3 -->
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 bg-surface-container-high flex items-center justify-center rounded-sm overflow-hidden">
+<img alt="Rising Star" class="grayscale group-hover:grayscale-0 transition-all" data-alt="Close up of professional soccer player" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-kuJChpC1UMU5JbhU7JiKDmorDgplmr72S6nnQlH0SgCDy1A-JWCDCz7ES_hm4G1G-gotdlFH4AoOCvIcQcumd0sH6uAV8cdlQPVwUxV5XWiPqAM5LgHsj8yLhYJuJmjAY1JFjjcyVC2aif_veZ5rFlFAD7i05Sj761M4NU5tKODmVo6PmjW9QTqLvyY6m79d9a1isKAdsai2p1ObIp16WBLLIksZ2prPKxk3rK9kc4puDigOfVObefvi21uBhx_gzHeCeYYRrd-l"/>
+</div>
+<div class="flex-1">
+<p class="font-headline font-bold text-xs uppercase group-hover:text-primary-container transition-colors">Kobbie Mainoo</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-headline">Man Utd / CM</p>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-secondary-fixed">+5.9 pts</p>
+<p class="text-[9px] text-on-surface-variant uppercase">Weekly Shift</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 bg-surface-container-high text-[10px] font-headline font-bold uppercase tracking-widest text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-all">View Full Momentum List</button>
+</div>
+<div class="bg-surface-container-low p-6">
+<h3 class="font-headline font-bold text-sm tracking-widest uppercase mb-6">Moneyball Analytics</h3>
+<div class="space-y-4">
+<div class="p-4 bg-surface-container-highest/30 rounded-sm">
+<p class="text-[9px] font-headline text-on-surface-variant uppercase mb-2">Efficiency Rating</p>
+<div class="flex items-end gap-2">
+<p class="text-3xl font-headline font-black">94.2</p>
+<p class="text-[10px] text-secondary-fixed mb-1 font-bold">+2.4% vs LY</p>
+</div>
+</div>
+<div class="p-4 bg-surface-container-highest/30 rounded-sm">
+<p class="text-[9px] font-headline text-on-surface-variant uppercase mb-2">Market Volatility Index</p>
+<div class="flex items-end gap-2">
+<p class="text-3xl font-headline font-black">LOW</p>
+<p class="text-[10px] text-on-surface-variant mb-1 uppercase tracking-tighter">Stable Environment</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Moneyball Insights: Tactical Radars -->
+<section class="pb-12">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline font-bold text-sm tracking-widest uppercase">Moneyball Tactical Engine</h3>
+<div class="flex gap-4">
+<button class="bg-surface-container-low px-4 py-2 text-[10px] font-headline font-bold uppercase tracking-widest border border-outline-variant/30">Ligue 1</button>
+<button class="bg-surface-container-low px-4 py-2 text-[10px] font-headline font-bold uppercase tracking-widest border border-outline-variant/30">Premier League</button>
+<button class="bg-primary-container text-on-primary-container px-4 py-2 text-[10px] font-headline font-bold uppercase tracking-widest">All Top 5</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-low p-6 flex flex-col items-center">
+<p class="text-[10px] font-headline font-bold text-on-surface-variant uppercase tracking-widest mb-6">Attacking Yield</p>
+<div class="relative w-32 h-32 flex items-center justify-center">
+<!-- Decorative Radar SVG -->
+<svg class="absolute w-full h-full text-outline-variant opacity-20" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="0.5"></circle>
+<circle cx="50" cy="50" fill="none" r="30" stroke="currentColor" stroke-width="0.5"></circle>
+<circle cx="50" cy="50" fill="none" r="15" stroke="currentColor" stroke-width="0.5"></circle>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="50" y1="5" y2="95"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="5" x2="95" y1="50" y2="50"></line>
+</svg>
+<svg class="absolute w-full h-full text-primary-container drop-shadow-[0_0_8px_rgba(0,245,255,0.4)]" viewbox="0 0 100 100">
+<polygon fill="currentColor" fill-opacity="0.2" points="50,15 85,50 50,70 15,50" stroke="currentColor" stroke-width="2"></polygon>
+</svg>
+<span class="text-3xl font-headline font-black">8.4</span>
+</div>
+<p class="mt-6 text-[9px] font-body text-outline uppercase">xG Efficiency Top 10%</p>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-low p-6 flex flex-col items-center">
+<p class="text-[10px] font-headline font-bold text-on-surface-variant uppercase tracking-widest mb-6">Transition IQ</p>
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="absolute w-full h-full text-outline-variant opacity-20" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="0.5"></circle>
+<circle cx="50" cy="50" fill="none" r="30" stroke="currentColor" stroke-width="0.5"></circle>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="50" y1="5" y2="95"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="5" x2="95" y1="50" y2="50"></line>
+</svg>
+<svg class="absolute w-full h-full text-secondary-fixed" viewbox="0 0 100 100">
+<polygon fill="currentColor" fill-opacity="0.2" points="50,10 70,30 90,50 50,90 10,50" stroke="currentColor" stroke-width="2"></polygon>
+</svg>
+<span class="text-3xl font-headline font-black">9.1</span>
+</div>
+<p class="mt-6 text-[9px] font-body text-outline uppercase">Recovery Speed Optimized</p>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container-low p-6 flex flex-col items-center">
+<p class="text-[10px] font-headline font-bold text-on-surface-variant uppercase tracking-widest mb-6">Press Resistance</p>
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="absolute w-full h-full text-outline-variant opacity-20" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="0.5"></circle>
+<circle cx="50" cy="50" fill="none" r="30" stroke="currentColor" stroke-width="0.5"></circle>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="50" y1="5" y2="95"></line>
+</svg>
+<svg class="absolute w-full h-full text-primary-container" viewbox="0 0 100 100">
+<polygon fill="currentColor" fill-opacity="0.2" points="50,20 80,40 50,85 20,40" stroke="currentColor" stroke-width="2"></polygon>
+</svg>
+<span class="text-3xl font-headline font-black">7.8</span>
+</div>
+<p class="mt-6 text-[9px] font-body text-outline uppercase">Ball Retention Index</p>
+</div>
+<!-- Stat Card 4 -->
+<div class="bg-surface-container-low p-6 flex flex-col items-center">
+<p class="text-[10px] font-headline font-bold text-on-surface-variant uppercase tracking-widest mb-6">Lethality Score</p>
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="absolute w-full h-full text-outline-variant opacity-20" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="0.5"></circle>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="50" y1="5" y2="95"></line>
+</svg>
+<svg class="absolute w-full h-full text-secondary-fixed" viewbox="0 0 100 100">
+<polygon fill="currentColor" fill-opacity="0.2" points="50,5 95,50 50,95 5,50" stroke="currentColor" stroke-width="2"></polygon>
+</svg>
+<span class="text-3xl font-headline font-black">9.6</span>
+</div>
+<p class="mt-6 text-[9px] font-body text-outline uppercase">Elite Finishing Cluster</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer / System Status -->
+<footer class="mt-auto px-8 py-4 bg-surface-container-low flex justify-between items-center text-[10px] font-headline text-on-surface-variant tracking-widest uppercase">
+<div class="flex gap-8">
+<span class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary-fixed rounded-full"></span> ENGINE: ONLINE</span>
+<span class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary-fixed rounded-full"></span> DATA FEED: REALTIME</span>
+<span class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-primary-container rounded-full"></span> SECURE TUNNEL: ACTIVE</span>
+</div>
+<div class="opacity-50">
+                © 2024 SCOUTVISION INTELLIGENCE. ALL RIGHTS RESERVED.
+            </div>
+</footer>
+</main>
+<!-- Mobile Navigation (Bottom) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-low border-t border-outline-variant/20 flex justify-around items-center h-16 px-4 z-50">
+<a class="flex flex-col items-center text-primary-container" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-headline uppercase mt-1">Dash</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-[10px] font-headline uppercase mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="text-[10px] font-headline uppercase mt-1">Predict</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span class="text-[10px] font-headline uppercase mt-1">Vault</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ScoutVision AI | Market Predictor Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#dee2ec",
+                        "outline": "#849495",
+                        "surface-variant": "#333539",
+                        "secondary-fixed-dim": "#2ae500",
+                        "primary": "#e9feff",
+                        "tertiary-fixed-dim": "#c2c7d0",
+                        "surface-container-high": "#282a2e",
+                        "secondary-container": "#2ff801",
+                        "surface-container-highest": "#333539",
+                        "secondary-fixed": "#79ff5b",
+                        "on-tertiary-fixed": "#171c23",
+                        "on-surface-variant": "#b9caca",
+                        "on-primary-fixed-variant": "#004f53",
+                        "error-container": "#93000a",
+                        "background": "#111318",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#e2e2e8",
+                        "surface-container-lowest": "#0c0e12",
+                        "surface-container-low": "#1a1c20",
+                        "on-primary-container": "#006c71",
+                        "on-background": "#e2e2e8",
+                        "on-secondary-fixed": "#022100",
+                        "on-tertiary-fixed-variant": "#42474f",
+                        "surface-tint": "#00dce5",
+                        "surface": "#111318",
+                        "surface-bright": "#37393e",
+                        "on-tertiary": "#2c3138",
+                        "on-secondary-fixed-variant": "#095300",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#3a494a",
+                        "tertiary": "#f8f9ff",
+                        "on-surface": "#e2e2e8",
+                        "on-error": "#690005",
+                        "tertiary-container": "#d9dde7",
+                        "on-secondary-container": "#0f6d00",
+                        "on-primary-fixed": "#002021",
+                        "surface-container": "#1e2024",
+                        "primary-fixed-dim": "#00dce5",
+                        "on-tertiary-container": "#5c616a",
+                        "on-primary": "#003739",
+                        "primary-fixed": "#63f7ff",
+                        "inverse-on-surface": "#2f3035",
+                        "surface-dim": "#111318",
+                        "primary-container": "#00f5ff",
+                        "secondary": "#d7ffc5",
+                        "inverse-primary": "#00696e",
+                        "on-secondary": "#053900"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(12, 14, 18, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .ambient-glow {
+            box-shadow: 0 0 40px rgba(0, 245, 255, 0.04);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-[#1a1c20] flex flex-col py-8 border-r border-outline-variant/10">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 bg-primary-container rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div>
+<h2 class="font-headline text-[#e9feff] font-bold leading-none">Tactical Intel</h2>
+<p class="text-[10px] text-primary tracking-[0.2em] uppercase mt-1 opacity-70">Level 4 Access</p>
+</div>
+</div>
+<button class="w-full py-3 px-4 bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed font-headline font-bold text-xs tracking-wider rounded-sm flex items-center justify-center gap-2 transition-all duration-300 hover:shadow-[0_0_15px_rgba(0,245,255,0.4)]">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                New Analysis
+            </button>
+</div>
+<nav class="flex-1 space-y-1 px-3 overflow-y-auto scrollbar-hide">
+<a class="flex items-center gap-4 px-4 py-3 text-[#b9caca] opacity-70 font-medium text-sm transition-all duration-300 hover:bg-[#282a2e] hover:text-[#e9feff]" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+                Intelligence Hub
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-[#00f5ff] font-bold border-r-2 border-[#00f5ff] bg-gradient-to-r from-[#00f5ff]/10 to-transparent text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+                Market Predictor
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-[#b9caca] opacity-70 font-medium text-sm transition-all duration-300 hover:bg-[#282a2e] hover:text-[#e9feff]" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+                Scout Reports
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-[#b9caca] opacity-70 font-medium text-sm transition-all duration-300 hover:bg-[#282a2e] hover:text-[#e9feff]" href="#">
+<span class="material-symbols-outlined" data-icon="Grain">grain</span>
+                Player Radar
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-[#b9caca] opacity-70 font-medium text-sm transition-all duration-300 hover:bg-[#282a2e] hover:text-[#e9feff]" href="#">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+                Watchlist
+            </a>
+</nav>
+<div class="px-3 mt-auto pt-4 border-t border-outline-variant/10">
+<a class="flex items-center gap-4 px-4 py-3 text-[#b9caca] opacity-70 font-medium text-sm transition-all duration-300 hover:bg-[#282a2e] hover:text-[#e9feff]" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                Help Center
+            </a>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-64 right-0 z-50 bg-[#111318] flex justify-between items-center px-8 py-4">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-black text-[#e9feff] uppercase tracking-widest font-headline">ScoutVision AI</h1>
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed shadow-[0_0_8px_#79ff5b]"></span>
+<span class="text-[10px] font-headline font-bold text-secondary-fixed tracking-widest uppercase">AI Engine: Active</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center bg-surface-container-low px-4 py-2 rounded-sm w-80">
+<span class="material-symbols-outlined text-outline text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs w-full ml-2 text-on-surface" placeholder="Search player profiles..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#b9caca] hover:bg-[#282a2e] transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-[#b9caca] hover:bg-[#282a2e] transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-sm overflow-hidden bg-surface-container-high border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="Headshot of a senior football scout" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfOZeZU1Voxf3uZSC8-_XK_Hs_V1Bfn8DDAodQ-Yp-8JnynHif4TYXkKL1bWPOqRpW2aSBmQguIrqMMj51lYjz6WRJ3A660fq8OshsLkuzSt2ubHJvJM93eSP7zH2hK-0sWOQ2bEL9d18x_v3sCYjI6fB_-JrUhP-KieRDueZzTgHDUQZkUkG50RsVCbGeqrpfTH9MQVRmTjeIonMfSb49Jw4mHjJiXiVp_WN3OMX5huIu7pCErGbJ9eaK5fT9bICGywl5rJCTpdV9"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-24 px-10 pb-12 min-h-screen">
+<header class="mb-10">
+<div class="flex items-center gap-2 text-primary font-headline text-xs tracking-[0.3em] uppercase mb-2 opacity-60">
+                Terminal ID: 882-XQ
+            </div>
+<h2 class="text-4xl font-headline font-bold text-white tracking-tight">Market Value Predictor Terminal</h2>
+</header>
+<div class="grid grid-cols-12 gap-10 items-start">
+<!-- Input Panel (Left Column) -->
+<section class="col-span-12 lg:col-span-7 space-y-8">
+<!-- Category: Physical Profile -->
+<div class="bg-surface-container-low p-6 ambient-glow">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="person">person</span>
+<h3 class="font-headline font-bold text-on-surface text-sm uppercase tracking-widest">Physical Profile</h3>
+</div>
+<div class="grid grid-cols-2 gap-x-10 gap-y-8">
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="font-headline font-bold text-[10px] uppercase text-outline tracking-wider">Age</label>
+<span class="font-headline font-bold text-primary text-sm">23</span>
+</div>
+<input class="w-full h-1 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-primary-container" max="40" min="16" type="range" value="23"/>
+</div>
+<div class="space-y-4">
+<label class="font-headline font-bold text-[10px] uppercase text-outline tracking-wider block">Dominant Foot</label>
+<div class="flex gap-2">
+<button class="flex-1 py-2 text-xs font-headline font-bold bg-primary-container text-on-primary-fixed uppercase tracking-widest">Left</button>
+<button class="flex-1 py-2 text-xs font-headline font-bold bg-surface-container-highest text-on-surface-variant uppercase tracking-widest opacity-40 hover:opacity-100 transition-opacity">Right</button>
+</div>
+</div>
+<div class="space-y-2 border-b border-outline-variant/10 pb-2">
+<label class="font-headline font-bold text-[10px] uppercase text-outline tracking-wider block">Height (cm)</label>
+<input class="bg-transparent border-none w-full p-0 focus:ring-0 font-headline font-bold text-xl text-white" type="number" value="185"/>
+</div>
+<div class="space-y-2 border-b border-outline-variant/10 pb-2">
+<label class="font-headline font-bold text-[10px] uppercase text-outline tracking-wider block">Weight (kg)</label>
+<input class="bg-transparent border-none w-full p-0 focus:ring-0 font-headline font-bold text-xl text-white" type="number" value="78"/>
+</div>
+</div>
+</div>
+<!-- Category: Performance Metrics -->
+<div class="bg-surface-container-low p-6 ambient-glow">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="leaderboard">leaderboard</span>
+<h3 class="font-headline font-bold text-on-surface text-sm uppercase tracking-widest">Performance Metrics (Per 90)</h3>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="space-y-2 group">
+<label class="font-headline font-bold text-[10px] uppercase text-outline tracking-wider block group-hover:text-primary transition-colors">Gls/90</label>
+<input class="bg-surface-container-lowest border-b-2 border-transparent focus:border-primary w-full px-2 py-2 focus:ring-0 font-headline font-bold text-xl text-white transition-all" type="text" value="0.42"/>
+</div>
+<div class="space-y-2 group">
+<label class="font-headline font-bold text-[10px] uppercase text-outline tracking-wider block group-hover:text-primary transition-colors">Ast/90</label>
+<input class="bg-surface-container-lowest border-b-2 border-transparent focus:border-primary w-full px-2 py-2 focus:ring-0 font-headline font-bold text-xl text-white transition-all" type="text" value="0.18"/>
+</div>
+<div class="space-y-2 group">
+<label class="font-headline font-bold text-[10px] uppercase text-outline tracking-wider block group-hover:text-primary transition-colors">xG</label>
+<input class="bg-surface-container-lowest border-b-2 border-transparent focus:border-primary w-full px-2 py-2 focus:ring-0 font-headline font-bold text-xl text-white transition-all" type="text" value="0.48"/>
+</div>
+<div class="space-y-2 group">
+<label class="font-headline font-bold text-[10px] uppercase text-outline tracking-wider block group-hover:text-primary transition-colors">Pass %</label>
+<input class="bg-surface-container-lowest border-b-2 border-transparent focus:border-primary w-full px-2 py-2 focus:ring-0 font-headline font-bold text-xl text-white transition-all" type="text" value="84.2"/>
+</div>
+</div>
+</div>
+<!-- Category: Experience & Context -->
+<div class="bg-surface-container-low p-6 ambient-glow">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="work_history">work_history</span>
+<h3 class="font-headline font-bold text-on-surface text-sm uppercase tracking-widest">Experience &amp; Context</h3>
+</div>
+<div class="grid grid-cols-2 gap-10">
+<div class="space-y-2">
+<label class="font-headline font-bold text-[10px] uppercase text-outline tracking-wider block">Current League Tier</label>
+<select class="bg-surface-container-lowest border-none w-full px-4 py-3 font-headline font-bold text-sm text-white focus:ring-1 focus:ring-primary/20 appearance-none">
+<option>Tier 1 (Top European)</option>
+<option>Tier 2 (Competitive Pro)</option>
+<option>Tier 3 (Regional Elite)</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-headline font-bold text-[10px] uppercase text-outline tracking-wider block">Contract Remaining (Yrs)</label>
+<div class="flex items-center gap-4 bg-surface-container-lowest px-4 py-2">
+<span class="material-symbols-outlined text-outline text-sm" data-icon="history_edu">history_edu</span>
+<input class="bg-transparent border-none w-full p-0 focus:ring-0 font-headline font-bold text-sm text-white" step="0.5" type="number" value="2.5"/>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full py-6 bg-gradient-to-r from-primary-container via-primary-fixed to-primary-container text-on-primary-fixed font-headline font-black text-lg tracking-[0.2em] uppercase rounded-sm transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,245,255,0.4)] relative overflow-hidden group">
+<div class="absolute inset-0 bg-white/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></div>
+                    Recalculate Prediction
+                </button>
+</section>
+<!-- Result Panel (Right Column) -->
+<aside class="col-span-12 lg:col-span-5 space-y-8 lg:sticky lg:top-24">
+<!-- Main Valuation Display -->
+<div class="bg-[#111318] border border-primary/20 p-8 rounded-sm glass-panel relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="text-[10px] font-headline font-black text-primary/30 tracking-widest uppercase">Result Hash: SV-99</span>
+</div>
+<label class="font-headline font-bold text-[10px] uppercase text-primary tracking-[0.4em] mb-4 block">Predicted AI Valuation</label>
+<div class="flex items-baseline gap-2">
+<span class="text-6xl font-headline font-black text-white tracking-tighter">€12.5M</span>
+<div class="flex items-center gap-1 text-secondary-fixed text-sm font-headline font-bold">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_upward">arrow_upward</span>
+                            14.2%
+                        </div>
+</div>
+<!-- Confidence Interval Chart -->
+<div class="mt-10 space-y-3">
+<div class="flex justify-between items-end">
+<label class="font-headline font-bold text-[10px] uppercase text-outline tracking-wider">Confidence Interval</label>
+<span class="text-[10px] font-headline font-bold text-white uppercase tracking-wider">High Stability</span>
+</div>
+<div class="h-12 w-full bg-surface-container-highest relative flex items-center px-1">
+<!-- Gradient range -->
+<div class="absolute left-[20%] right-[30%] h-full bg-gradient-to-r from-primary/10 via-primary/40 to-primary/10 border-x border-primary/30"></div>
+<!-- Current value marker -->
+<div class="absolute left-[45%] h-14 w-[3px] bg-primary z-10 shadow-[0_0_15px_#00f5ff]"></div>
+<!-- Values -->
+<div class="absolute -bottom-6 left-0 text-[9px] font-headline font-bold text-outline uppercase">€9.2M</div>
+<div class="absolute -bottom-6 right-0 text-[9px] font-headline font-bold text-outline uppercase">€15.8M</div>
+</div>
+<p class="text-[10px] text-on-surface-variant italic pt-4 leading-relaxed opacity-60">
+                            Calculation based on 4,200+ comparable transfers in Tier 1 &amp; 2 leagues within the last 24 months. AI Confidence: 94.2%.
+                        </p>
+</div>
+</div>
+<!-- Value Drivers -->
+<div class="bg-surface-container-low p-6 ambient-glow">
+<h3 class="font-headline font-bold text-on-surface text-[10px] uppercase tracking-widest mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="bolt">bolt</span>
+                        Value Drivers
+                    </h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center p-3 bg-surface-container-high rounded-sm border-l-2 border-secondary-fixed">
+<span class="text-xs font-headline font-bold text-white uppercase tracking-wider">+ High xG Performance</span>
+<span class="text-[10px] font-headline font-black text-secondary-fixed">+ €2.4M</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface-container-high rounded-sm border-l-2 border-secondary-fixed">
+<span class="text-xs font-headline font-bold text-white uppercase tracking-wider">+ Youth Premium (U23)</span>
+<span class="text-[10px] font-headline font-black text-secondary-fixed">+ €1.8M</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface-container-high rounded-sm border-l-2 border-primary">
+<span class="text-xs font-headline font-bold text-white uppercase tracking-wider">+ European Pedigree</span>
+<span class="text-[10px] font-headline font-black text-primary">+ €0.9M</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface-container-high rounded-sm border-l-2 border-error opacity-60">
+<span class="text-xs font-headline font-bold text-on-surface-variant uppercase tracking-wider">- Contract Expiry (2026)</span>
+<span class="text-[10px] font-headline font-black text-error">- €0.4M</span>
+</div>
+</div>
+</div>
+<!-- System Summary (Editorial Texture) -->
+<div class="p-4 border border-outline-variant/10">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="terminal">terminal</span>
+<div>
+<p class="text-[10px] leading-relaxed text-on-surface-variant uppercase tracking-tight">
+                                Prediction model optimized for tactical fit. Data stream synchronized with Opta and Transfermarkt live indices. Last sync: <span class="text-primary">2 minutes ago</span>.
+                            </p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Contextual FAB Suppression: No FAB on this focused calculator screen -->
+</body></html>
